@@ -25,6 +25,11 @@ function validate(text: string): number {
   if (text.trim().length === 0) {
     throw new Error("entry.txt must not be only whitespace");
   }
+  // Post-opening touch-up (Dec 8 05:10 PST): reject any leading/trailing
+  // whitespace — a stray space would silently change the judged line.
+  if (text !== text.trim()) {
+    throw new Error("entry.txt must not have leading or trailing whitespace");
+  }
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry.txt must be a single line");
   }
